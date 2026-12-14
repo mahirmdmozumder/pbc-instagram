@@ -1,8 +1,10 @@
 // Draws every slide as HTML, screenshots it with Chrome, saves Instagram-ready JPEGs (1080x1350).
-// Usage: node source/render.mjs [post-folder-prefix]
+// Usage: node source/render.mjs [post-folder-prefix, or "" for all] [linkedin]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { execFileSync } from 'node:child_process'; import { pathToFileURL, fileURLToPath } from 'node:url';
-import { slides } from './slides.mjs';
+import { slides as insta } from './slides.mjs';
+import { linkedinSlides } from './linkedin-slides.mjs';
+const slides = [...insta, ...linkedinSlides].filter((s) => process.argv[3] !== 'linkedin' || s.out.includes('/linkedin/'));
 const here = path.dirname(fileURLToPath(import.meta.url));
 const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ig-'));

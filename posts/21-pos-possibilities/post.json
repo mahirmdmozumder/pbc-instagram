@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "slot": "pos",
+  "not_before": "2026-12-24",
+  "type": "pos",
+  "caption": "This is the long-term idea behind PBC POS.\n\nA booking should tell the kitchen something. An order should change the stock count. The end of the night should give you an answer, not a spreadsheet.\n\nNone of this is built yet. First we need a till that never lets you down on a busy night. But it's why we're building the foundation carefully.\n\nWhich of these would save you the most time?\n\n#restauranttech #restaurantowner #pos #smallbusiness #buildinpublic",
+  "alt": [
+    "Four linked steps: bookings, prep list, stock and end of day. This is where we want to take it, the till comes first"
+  ],
+  "linkedin": {
+    "approved": true,
+    "caption": "The information a restaurant needs usually exists. It's just in different places.\n\nThe booking system knows Saturday is full. The POS knows what people order on a full Saturday. The supplier invoice knows what it costs. Nobody has time to put the three together on Friday.\n\nThat's the long-term direction for PBC POS: one set of data, so a booking can inform prep, and a sale can inform stock and food cost.\n\nNone of that is built today. We're starting with a till that's dependable on a busy night, because everything else relies on it.\n\nIf you run a restaurant, which two of your systems do you most wish were connected?\n\n#RestaurantTech #Hospitality #SmallBusiness",
+    "alt": [
+      "Most restaurants run on several systems that don't talk to each other. We want PBC POS to grow into the one place they meet"
+    ]
+  }
+}

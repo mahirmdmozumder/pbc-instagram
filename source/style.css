@@ -16,3 +16,17 @@ b,.g{color:#e8be6a;font-weight:inherit}
 .meme{background:#fff;color:#111}
 .meme .cap{padding:46px 56px 40px;font-size:62px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:#111}
 .meme .tag{position:absolute;right:32px;bottom:28px;font-size:26px;font-weight:600;color:#fff;text-shadow:0 1px 6px #000}
+/* LinkedIn page: light, calmer, written for offices and small businesses */
+.li{background:#f4f1fa;color:#1b1330}
+.li p{color:#43365f}
+.li b{color:#7a5610}
+.li h1{font-size:92px;line-height:1.04}
+.li .in{inset:84px 80px 170px}
+.li .brand{left:80px;right:80px;bottom:60px;color:#1b1330;font-size:29px}
+.li .brand i{margin-left:auto;font-style:normal;font-weight:500;color:#5d4f7c}
+.li.dark{background:#1b1330;color:#f8f5fc}.li.dark p{color:#d6cde8}.li.dark b{color:#e8be6a}.li.dark .brand{color:#f8f5fc}.li.dark .brand i{color:#bcb0d6}
+.li .top{position:absolute;top:0;left:0;width:1080px;object-fit:cover}
+.li .low{position:absolute;left:80px;right:80px;bottom:170px}
+.li .row{display:grid;grid-template-columns:330px 1fr;gap:36px;padding:34px 0;border-top:2px solid #cfc5e2;font-size:36px;line-height:1.32}
+.li .row strong{font-weight:700;font-size:38px}
+.li .price{font-size:128px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:#7a5610}

@@ -1,4 +1,5 @@
-// Publishes the next approved post to Instagram. At most one per Toronto day.
+// Publishes the next approved post to Instagram. At most one per slot per Toronto day.
+// Slots: "main" (9 am, the default) and "pos" (5 pm, posts with "slot": "pos").
 // DRY_RUN=1 shows what would go out without posting.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,23 +12,27 @@ const IMAGE_BASE = process.env.IMAGE_BASE_URL; // public address of the posts/ f
 const DRY = process.env.DRY_RUN === '1';
 const WAIT = Number(process.env.POLL_MS || 5000);
 const LOG = 'posted.json';
+const SLOT = process.env.SLOT || 'main';
+const inSlot = (x) => (x.slot || 'main') === SLOT;
 
 // Shown as an annotation on the run page.
 process.on('uncaughtException', (e) => { console.log(`::error::${e.message}`); process.exit(1); });
 
 const day = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date(d));
 const log = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, 'utf8')) : [];
-const save = (entry) => { log.push(entry); fs.writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n'); };
+const save = (entry) => { log.push({ ...entry, slot: SLOT }); fs.writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n'); };
 
 const queue = fs.readdirSync('posts').sort()
   .filter((id) => fs.existsSync(path.join('posts', id, 'post.json')))
   .map((id) => ({ id, ...JSON.parse(fs.readFileSync(path.join('posts', id, 'post.json'), 'utf8')) }))
-  .filter((p) => p.approved === true && !log.some((l) => l.id === p.id))
+  .filter((p) => p.approved === true && inSlot(p) && !log.some((l) => l.id === p.id))
+  // "not_before": "YYYY-MM-DD" holds a post until that day. If the day is missed it goes out the next one.
+  .filter((p) => !p.not_before || p.not_before <= day(Date.now()))
   // "only_on": "YYYY-MM-DD" pins a post to one day. It goes first that day and is skipped on any other.
   .filter((p) => !p.only_on || p.only_on === day(Date.now()))
   .sort((a, b) => Boolean(b.only_on) - Boolean(a.only_on));
 
-if (!queue.length) { console.log('::warning::No approved posts left. Nothing published.'); process.exit(0); }
+if (!queue.length) { console.log(SLOT === 'main' ? '::warning::No approved posts left. Nothing published.' : `Nothing due in the ${SLOT} slot today.`); process.exit(0); }
 const post = queue[0];
 const files = fs.readdirSync(path.join('posts', post.id)).filter((f) => f.endsWith('.jpg'))
   .sort((a, b) => parseInt(a) - parseInt(b));
@@ -41,7 +46,7 @@ if (DRY) {
   console.log(`::notice::Token works for @${who.username}`);
   process.exit(0);
 }
-if (log.some((l) => day(l.at) === day(Date.now()))) { console.log('Already posted today.'); process.exit(0); }
+if (log.some((l) => inSlot(l) && day(l.at) === day(Date.now()))) { console.log('Already posted today.'); process.exit(0); }
 if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
 if (!IMAGE_BASE || !IG_ID) throw new Error('IMAGE_BASE_URL or IG_USER_ID is missing');
 
@@ -95,4 +100,4 @@ const done = await api('POST', `${IG_ID}/media_publish`, { creation_id: containe
 save({ id: post.id, mediaId: done.id, at: new Date().toISOString() });
 const { permalink } = await api('GET', done.id, { fields: 'permalink' }).catch(() => ({}));
 console.log(`::notice::Published ${post.id} to @${me.username} ${permalink || ''}`);
-if (queue.length <= 3) console.log(`::warning::Only ${queue.length - 1} approved posts left.`);
+if (SLOT === 'main' && queue.length <= 3) console.log(`::warning::Only ${queue.length - 1} approved posts left.`);

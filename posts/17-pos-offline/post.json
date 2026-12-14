@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "slot": "pos",
+  "not_before": "2026-12-18",
+  "type": "pos",
+  "caption": "Every server knows the look people give you when you say \"the system is down\".\n\nSo we're planning for it from the start. Orders are saved inside the restaurant first, and the internet copy comes second. That on-site part is built and being tested now. The syncing comes later.\n\nWorst time your system has ever gone down? We want the stories.\n\n#restaurantlife #serverlife #pos #restauranttech #buildinpublic",
+  "alt": [
+    "Illustration of a till with a crossed-out Wi-Fi symbol. Friday, 7 pm, full room, the internet dies"
+  ],
+  "linkedin": {
+    "approved": true,
+    "caption": "Ask a restaurant owner about the worst time their system went down. It's never a Tuesday morning.\n\nThat's why offline isn't something we plan to add to PBC POS later. Orders are saved on a small hub inside the restaurant first. The cloud gets a copy when it can.\n\nWhere it stands: the hub is built and in testing. Cloud sync isn't built yet. Card payments will go through a certified provider, so how those behave offline will depend on them.\n\nHow does your current system cope when the connection drops?\n\n#RestaurantTech #Hospitality #BuildInPublic",
+    "alt": [
+      "Diagram: tills, kitchen screens and a hub inside the restaurant, and a cloud copy that catches up after an outage"
+    ]
+  }
+}

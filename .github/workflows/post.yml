@@ -1,17 +1,21 @@
 name: Daily Instagram post
 on:
   schedule:
-    # Posts at 5:00 pm Toronto all year. The script waits for 5:00, so these start early.
-    # Three times cover daylight saving and act as backups. Only one post a day can go out.
-    - cron: '37 20,21,22 * * *'
+    # Each slot starts early because GitHub can run late, then the script waits for the exact time.
+    # Three start times per slot cover daylight saving and act as backups. Each slot posts once a day.
+    - cron: '37 12,13,14 * * *' # main: 9:00 am Toronto
+    - cron: '37 20,21,22 * * *' # pos: 5:00 pm Toronto
   push:
-    tags: ['post-now-*'] # push a tag to publish the next approved post straight away
+    tags: ['post-now-*'] # publish the next approved post straight away (post-now-pos-* for the POS slot)
   workflow_dispatch:
     inputs:
       dry_run:
         description: Show the next post without publishing
         type: boolean
         default: true
+env:
+  SLOT: ${{ (github.event.schedule == '37 20,21,22 * * *' || startsWith(github.ref_name, 'post-now-pos')) && 'pos' || 'main' }}
+  WAIT_UNTIL: ${{ github.event.schedule == '37 20,21,22 * * *' && '17:00' || github.event_name == 'schedule' && '09:00' || '' }}
 permissions:
   contents: write
 concurrency: instagram
@@ -31,7 +35,6 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: '17841417218751445' # @pcbuilderscanada
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/posts
-          WAIT_UNTIL: ${{ github.event_name == 'schedule' && '17:00' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/publish.mjs
       - name: Send it to LinkedIn
@@ -39,7 +42,6 @@ jobs:
         if: ${{ !cancelled() && !inputs.dry_run }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          WAIT_UNTIL: ${{ github.event_name == 'schedule' && '17:00' || '' }}
         run: node scripts/linkedin.mjs
       - name: Save the log
         if: always()

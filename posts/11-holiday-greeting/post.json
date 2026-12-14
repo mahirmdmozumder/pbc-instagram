@@ -6,5 +6,12 @@
   "linkedin_caption": "Happy holidays from PC Builders Canada.\n\nThank you to everyone who followed along, asked a question or trusted us with their PC this year. Hope your break is warm, quiet and free of surprise Windows updates.\n\n#HappyHolidays #Toronto",
   "alt": [
     "Illustration of a gaming PC in the snow with string lights and a Santa hat, with the words Happy holidays"
-  ]
+  ],
+  "linkedin": {
+    "approved": false,
+    "caption": "Happy holidays from PC Builders Canada.\n\nThank you to everyone who trusted us with a build, a repair or just a question this year. Enjoy the break.\n\n#HappyHolidays #Toronto #SmallBusiness",
+    "alt": [
+      "Happy holidays, with a string of coloured lights"
+    ]
+  }
 }

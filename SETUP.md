@@ -31,7 +31,8 @@ Posts also go to the company page through Buffer (free plan).
 
 ## Every week
 - A post only goes out when its `post.json` says `"approved": true`.
-- Posts go out in folder order, one a day, at 5:00 pm Toronto time.
+- Posts go out in folder order, one a day, at 9:00 am Toronto time.
+  Posts marked `"slot": "pos"` go out at 5:00 pm instead, from their `not_before` date.
   If GitHub is having problems it can be later.
 - To pause: Actions > Daily Instagram post > Disable workflow.
 - To redraw images after an edit: `node source/render.mjs`

@@ -5,5 +5,12 @@
   "linkedin_caption": "Settings > System > Display > Advanced display. Go and check. We'll wait.\n\nWork monitors count too.\n\n#TechHumour #TechTips",
   "alt": [
     "Unimpressed orange cat lying on a desk, staring at the camera"
-  ]
+  ],
+  "linkedin": {
+    "approved": false,
+    "caption": "A ten-second check for anyone who looks at a screen all day.\n\nIf you bought a better monitor and never opened this menu, there's a fair chance it's still running at 60. The setting is per screen, so check each one if you have two.\n\nIf the higher option is missing, the cable or the port is often the reason.\n\n#ITTips #OfficeSetup #Productivity",
+    "alt": [
+      "Steps to check monitor refresh rate: Settings, System, Display, Advanced display, Choose a refresh rate"
+    ]
+  }
 }

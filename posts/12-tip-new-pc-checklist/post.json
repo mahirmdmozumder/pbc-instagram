@@ -7,5 +7,12 @@
     "Dark desk with a glowing blue PC, and the headline New gaming PC? Do these five things",
     "Steps one and two: plug into the graphics card, run Windows Update",
     "Steps three to five: get the graphics driver, set your refresh rate, turn on a backup"
-  ]
+  ],
+  "linkedin": {
+    "approved": false,
+    "caption": "One for whoever sets up the new laptop in January.\n\nMost of this takes under an hour, and it's far easier before there's any work on the machine. If you only do one, make it two-step sign-in on the email account, because that's the account that resets all the others.\n\nAnything you'd add?\n\n#CyberSecurity #SmallBusiness #ITTips",
+    "alt": [
+      "Five things before anyone uses a new work computer: update, encrypt, lock the accounts, back up, clear the trials"
+    ]
+  }
 }

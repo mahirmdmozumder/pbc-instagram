@@ -1,0 +1,17 @@
+{
+  "approved": true,
+  "slot": "pos",
+  "not_before": "2026-12-21",
+  "type": "pos",
+  "caption": "Honest update on PBC POS.\n\nThe money part is finished: totals, tax, discounts and splitting a bill without losing a cent. We started there because if the maths is wrong, nothing else matters.\n\nThe part that saves every order is built and being tested. Staff sign-in is next. There's still a lot of list left.\n\nWhat would you build first?\n\n#buildinpublic #pos #restauranttech #coding #smallbusiness",
+  "alt": [
+    "Progress list. Order and money maths: done. Order hub: built, in testing. Staff sign-in: next. Menu, tables, kitchen screens and payments: to do"
+  ],
+  "linkedin": {
+    "approved": true,
+    "caption": "An honest progress update on PBC POS, our restaurant point-of-sale system.\n\nWe didn't start with screens. We started with money: totals, tax, service charges, discounts and splitting one bill between several people. Three people sharing $10.00 is the kind of thing that quietly goes wrong, because someone has to get the extra cent.\n\n106 automated checks now run every time we change the code. The hub that saves orders on site is built and being tested. Staff sign-in and permissions are next, then the menu and the till screen.\n\nNo launch date. We'll show each part as it starts working.\n\n#BuildInPublic #RestaurantTech #SoftwareDevelopment",
+    "alt": [
+      "106 automated checks, bills checked to the cent. Done: the maths for totals, tax, discounts and splits. In testing: the on-site hub. Next: staff sign-in"
+    ]
+  }
+}
