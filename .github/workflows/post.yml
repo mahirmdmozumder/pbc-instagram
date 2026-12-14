@@ -34,11 +34,17 @@ jobs:
           WAIT_UNTIL: ${{ github.event_name == 'schedule' && '17:00' || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/publish.mjs
+      - name: Send it to LinkedIn
+        # Runs even if Instagram failed. Skipped on a dry run.
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          WAIT_UNTIL: ${{ github.event_name == 'schedule' && '17:00' || '' }}
+        run: node scripts/linkedin.mjs
       - name: Save the log
         if: always()
         run: |
-          [ -f posted.json ] || exit 0
-          git add posted.json
+          for f in posted.json linkedin.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

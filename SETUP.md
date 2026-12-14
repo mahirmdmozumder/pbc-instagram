@@ -23,6 +23,12 @@ If posting stops with a token error, generate a new one and replace this secret.
 Actions > Daily Instagram post > Run workflow, with "dry run" ticked. It prints the next post
 without publishing. Untick it to publish for real.
 
+## 5. LinkedIn page
+Posts also go to the company page through Buffer (free plan).
+1. Connect only the PC Builders Canada page in Buffer, not a personal profile.
+2. Create an API key in Buffer under Settings > API, with permission to create and read posts and to read and write assets.
+3. Save it as the repository secret `BUFFER_API_KEY`.
+
 ## Every week
 - A post only goes out when its `post.json` says `"approved": true`.
 - Posts go out in folder order, one a day, at 5:00 pm Toronto time.
