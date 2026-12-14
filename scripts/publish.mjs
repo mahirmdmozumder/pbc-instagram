@@ -22,7 +22,10 @@ const save = (entry) => { log.push(entry); fs.writeFileSync(LOG, JSON.stringify(
 const queue = fs.readdirSync('posts').sort()
   .filter((id) => fs.existsSync(path.join('posts', id, 'post.json')))
   .map((id) => ({ id, ...JSON.parse(fs.readFileSync(path.join('posts', id, 'post.json'), 'utf8')) }))
-  .filter((p) => p.approved === true && !log.some((l) => l.id === p.id));
+  .filter((p) => p.approved === true && !log.some((l) => l.id === p.id))
+  // "only_on": "YYYY-MM-DD" pins a post to one day. It goes first that day and is skipped on any other.
+  .filter((p) => !p.only_on || p.only_on === day(Date.now()))
+  .sort((a, b) => Boolean(b.only_on) - Boolean(a.only_on));
 
 if (!queue.length) { console.log('::warning::No approved posts left. Nothing published.'); process.exit(0); }
 const post = queue[0];

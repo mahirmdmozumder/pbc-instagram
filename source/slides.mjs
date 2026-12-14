@@ -1,3 +1,5 @@
+import { gpu, socks, holiday, icons } from './art.mjs';
+
 const img = (f, st = '') => `<img class="bg" src="photos/${f}.jpg" style="${st}">`;
 const shade = (g) => `<div class="shade" style="background:${g}"></div>`;
 const topPic = (f, h, pos) => `<img src="photos/${f}.jpg" style="position:absolute;top:0;left:0;width:1080px;height:${h}px;object-fit:cover;object-position:${pos}"><div class="shade" style="height:${h}px;background:linear-gradient(180deg,transparent 70%,#0e0918)"></div>`;
@@ -50,4 +52,34 @@ export const slides = [
     <div class="bottom"><h1 style="font-size:100px">Tell us your budget and <b>what you play.</b></h1><p style="margin-top:28px">We'll send back a parts list and explain why each part is on it.</p>
     <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${[['$129', 'parts under $1,500'], ['$179', '$1,500 to $3,000'], ['$199', 'over $3,000']].map(([a, b]) => `<div class="panel" style="padding:24px 26px"><div style="font-size:60px;font-weight:800;color:#e8be6a;letter-spacing:-.03em">${a}</div><div style="font-size:27px;color:#d6cde8">${b}</div></div>`).join('')}</div>
     <p style="font-size:30px;margin-top:22px">Assembly and testing, plus tax. Parts are separate.</p></div>{{brand}}` },
+
+  // 08: info
+  { out: '08-info-gift-questions/1.jpg', html: `<img src="photos/purple-open-case.jpg" style="position:absolute;top:-20px;left:-230px;width:1320px">${shade('linear-gradient(180deg,transparent 32%,#0e0918 56%)')}
+    <div class="bottom"><h1>Buying someone a gaming PC? <b>Ask these first.</b></h1><p style="margin-top:30px">Four questions that save you a return in January.</p></div>{{brand}}<div class="swipe">Swipe →</div>` },
+  { out: '08-info-gift-questions/2.jpg', html: `<div class="in" style="display:grid;gap:50px;align-content:center">${[['What do they play?', 'Fortnite and a brand new story game need very different graphics cards.'], ['What monitor do they have?', 'An expensive card on an old 60 Hz screen is mostly wasted.'], ['Where will it live?', 'Measure the desk. Some cases are huge.'], ['Can it be exchanged?', 'Keep the receipt and check the return date, not just the price.']].map(([a, b]) => `<div><h1 style="font-size:66px">${a}</h1><p style="margin-top:14px">${b}</p></div>`).join('')}</div>{{brand}}` },
+
+  // 09: illustrated meme
+  { out: '09-meme-santa-socks/1.jpg', cls: 'meme', html: `<div class="cap" style="padding:30px 48px;height:120px">What I asked Santa for</div><div style="position:absolute;top:120px;left:0;right:0;height:540px;background:#1b1330;display:grid;place-items:center">${gpu}</div>
+    <div class="cap" style="position:absolute;top:660px;padding:30px 48px">What I got (at least it's RGB)</div><div style="position:absolute;top:780px;left:0;right:0;bottom:0;background:#cfe3d6;display:grid;place-items:center">${socks}</div><div class="tag" style="color:#1c3b2b;text-shadow:none">PC Builders Canada</div>` },
+
+  // 10: info
+  { out: '10-info-what-parts-do/1.jpg', html: `<img src="photos/ryzen-board.jpg" style="position:absolute;top:0;left:-70px;height:840px">${shade('linear-gradient(180deg,rgba(14,9,24,.1) 30%,#0e0918 61%)')}
+    <div class="bottom"><h1>PC parts, in <b>plain English</b></h1><p style="margin-top:30px">What each one does, so a spec sheet finally makes sense.</p></div>{{brand}}<div class="swipe">Swipe →</div>` },
+  { out: '10-info-what-parts-do/2.jpg', html: `<div class="in" style="display:grid;align-content:space-between;bottom:190px">${[['cpu', 'Processor (CPU)', 'Does the thinking. Keeps busy scenes smooth.'], ['gpu', 'Graphics card (GPU)', 'Draws what you see. The big one for gaming.'], ['ram', 'Memory (RAM)', 'Holds what is open now. Aim for 32 GB.'], ['ssd', 'Storage (SSD)', 'Keeps your games and files, and loads them fast.'], ['board', 'Motherboard', 'Connects it all. Decides what you can upgrade.'], ['psu', 'Power supply', 'Feeds everything. Not the place to save $30.']].map(([i, a, b]) => `<div style="display:flex;gap:40px;align-items:center"><div style="flex:none;height:104px">${icons[i]}</div><div><div style="font-size:46px;font-weight:700;letter-spacing:-.02em">${a}</div><p style="font-size:35px;margin-top:4px">${b}</p></div></div>`).join('')}</div>{{brand}}` },
+
+  // 11: illustrated greeting, only valid on Dec 24
+  { out: '11-holiday-greeting/1.jpg', html: `${holiday}<div style="position:absolute;top:84px;left:0;right:0;text-align:center"><h1 style="font-size:132px">Happy holidays</h1></div><div class="brand" style="left:0;right:0;justify-content:center;color:#150e24;bottom:70px;font-size:34px"><img src="logo-mark.png"><span>PC Builders Canada</span></div>` },
+
+  // 12: tip
+  { out: '12-tip-new-pc-checklist/1.jpg', html: `<img src="photos/dark-setup.jpg" style="position:absolute;top:-470px;left:-190px;width:1900px">${shade('linear-gradient(180deg,transparent 35%,#0e0918 60%)')}
+    <div class="bottom"><h1>New gaming PC? <b>Do these five things.</b></h1><p style="margin-top:30px">About half an hour, and the first one catches a lot of people.</p></div>{{brand}}<div class="swipe">Swipe →</div>` },
+  ...[[[1, 'Plug into the graphics card', 'The monitor cable goes in the lower, sideways ports. Not the ones up by the USB sockets.'], [2, 'Run Windows Update', 'Restart and check again until it finds nothing.']], [[3, 'Get the graphics driver', 'Straight from NVIDIA, AMD or Intel. No "driver updater" apps.'], [4, 'Set your refresh rate', 'Settings, System, Display, Advanced display. A 144 Hz monitor is often left on 60.'], [5, 'Turn on a backup', 'Do it today, while there is nothing to lose.']]].map((rows, n) => ({ out: `12-tip-new-pc-checklist/${n + 2}.jpg`, html: `<div class="in" style="display:grid;gap:76px;align-content:center">${rows.map(([i, a, b]) => `<div style="display:flex;gap:44px"><div style="font-size:130px;line-height:.86;font-weight:800;color:#e8be6a;width:84px;flex:none">${i}</div><div><h1 style="font-size:62px">${a}</h1><p style="margin-top:18px">${b}</p></div></div>`).join('')}</div>{{brand}}${n ? '' : '<div class="swipe">Swipe →</div>'}` })),
+
+  // 13: ad
+  { out: '13-ad-pc-setup/1.jpg', html: `<img src="photos/desk-keyboard.jpg" style="position:absolute;top:0;left:-60px;height:800px">${shade('linear-gradient(180deg,transparent 28%,#0e0918 59%)')}
+    <div class="bottom"><h1 style="font-size:104px">New computer. <b>Old files.</b> We'll move them.</h1><div style="display:flex;align-items:center;gap:44px;margin-top:44px"><div style="flex:none"><div style="font-size:32px;color:#d6cde8">from</div><div style="font-size:150px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:#e8be6a">$69</div><div style="font-size:28px;margin-top:12px;color:#d6cde8">plus tax</div></div><p style="font-size:38px">Photos, documents, email and browser moved across. Windows updated, printer working, junk apps gone.</p></div></div>{{brand}}` },
+
+  // 14: meme
+  { out: '14-meme-60hz/1.jpg', cls: 'meme', html: `<div class="cap" style="font-size:55px;padding:44px 50px">Finding out your 144 Hz monitor has been set to 60 for two years</div>
+    <div style="position:absolute;top:232px;left:0;right:0;bottom:0;overflow:hidden"><img src="photos/cat-orange.jpg" style="width:100%;height:100%;object-fit:cover;object-position:22% 50%"></div><div class="tag">PC Builders Canada</div>` },
 ];
