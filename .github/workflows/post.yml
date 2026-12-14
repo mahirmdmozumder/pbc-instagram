@@ -2,6 +2,8 @@ name: Daily Instagram post
 on:
   schedule:
     - cron: '17 22 * * *' # 5:17 pm Toronto in winter, 6:17 pm in summer
+  push:
+    tags: ['post-now-*'] # push a tag to publish the next approved post straight away
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,6 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22

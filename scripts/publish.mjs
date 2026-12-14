@@ -10,6 +10,9 @@ const DRY = process.env.DRY_RUN === '1';
 const WAIT = Number(process.env.POLL_MS || 5000);
 const LOG = 'posted.json';
 
+// Shown as an annotation on the run page.
+process.on('uncaughtException', (e) => { console.log(`::error::${e.message}`); process.exit(1); });
+
 const day = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date(d));
 const log = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, 'utf8')) : [];
 const save = (entry) => { log.push(entry); fs.writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n'); };
@@ -26,9 +29,16 @@ const files = fs.readdirSync(path.join('posts', post.id)).filter((f) => f.endsWi
 if (!files.length || files.length > 10) throw new Error(`${post.id}: needs 1 to 10 images, has ${files.length}`);
 if (post.caption.length > 2200) throw new Error(`${post.id}: caption is over 2,200 characters`);
 console.log(`Next: ${post.id}, ${files.length} image(s), ${queue.length - 1} approved after this`);
-if (DRY) { console.log(post.caption); process.exit(0); }
+if (DRY) {
+  console.log(post.caption);
+  if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
+  const who = await api('GET', 'me', { fields: 'user_id,username' });
+  console.log(`::notice::Token works for @${who.username}`);
+  process.exit(0);
+}
 if (log.some((l) => day(l.at) === day(Date.now()))) { console.log('Already posted today.'); process.exit(0); }
-if (!TOKEN || !IMAGE_BASE) throw new Error('IG_ACCESS_TOKEN or IMAGE_BASE_URL is missing');
+if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
+if (!IMAGE_BASE) throw new Error('IMAGE_BASE_URL is missing');
 
 async function api(method, route, params = {}) {
   const url = new URL(`${API}/${route}`);
@@ -69,5 +79,6 @@ if (files.length === 1) {
 await ready(container);
 const done = await api('POST', `${me.user_id}/media_publish`, { creation_id: container });
 save({ id: post.id, mediaId: done.id, at: new Date().toISOString() });
-console.log(`Published ${post.id}`);
+const { permalink } = await api('GET', done.id, { fields: 'permalink' }).catch(() => ({}));
+console.log(`::notice::Published ${post.id} to @${me.username} ${permalink || ''}`);
 if (queue.length <= 3) console.log(`::warning::Only ${queue.length - 1} approved posts left.`);
