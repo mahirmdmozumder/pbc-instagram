@@ -8,7 +8,7 @@
     "Steps to check RAM speed in Task Manager and turn on EXPO or XMP"
   ],
   "linkedin": {
-    "approved": false,
+    "approved": true,
     "caption": "A free check for anyone with a custom-built workstation.\n\nMemory usually starts at a safe default speed. The faster speed on the label has to be switched on in the BIOS, and that step gets missed a lot.\n\nOpen Task Manager, go to Performance, then Memory, and compare the Speed with what you paid for. If it's lower, ask whoever built it before changing anything on a work machine.\n\n#Workstation #ITTips #Hardware",
     "alt": [
       "4800, how memory often runs out of the box, beside 6000, what it says on the label, with steps to check"
