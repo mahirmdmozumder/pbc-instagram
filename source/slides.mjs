@@ -36,7 +36,7 @@ export const slides = [
     <div style="position:absolute;left:76px;right:76px;bottom:160px;display:flex;align-items:flex-end;gap:48px"><div><div style="font-size:210px;line-height:.82;font-weight:800;letter-spacing:-.05em;color:#e8be6a">$39</div><div style="font-size:30px;margin-top:30px;color:#d6cde8">plus tax</div></div><p style="font-size:40px;padding-bottom:2px">Full dust-out, every fan checked, and before and after temperatures so you can see what changed.</p></div>{{brand}}` },
 
   // 05: meme
-  { out: '05-meme-cables/1.jpg', cls: 'meme', html: `<div class="cap" style="padding:30px 48px;height:120px">The side with the glass panel</div><img src="photos/own-boot.jpg" style="position:absolute;top:120px;left:0;width:1080px;height:555px;object-fit:cover;object-position:70% 50%">
+  { out: '05-meme-cables/1.jpg', cls: 'meme', html: `<div class="cap" style="padding:30px 48px;height:120px">The side with the glass panel</div><img src="photos/red-tower.jpg" style="position:absolute;top:120px;left:0;width:1080px;height:555px;object-fit:cover;object-position:50% 36%">
     <div class="cap" style="position:absolute;top:675px;padding:30px 48px">The side nobody is allowed to see</div><div style="position:absolute;top:795px;left:0;width:1080px;height:555px;overflow:hidden"><img src="photos/cable-mess.jpg" style="position:absolute;width:1500px;left:0;bottom:-120px"></div><div class="tag">PC Builders Canada</div>` },
 
   // 06: info. One series, so one colour; linear scale from zero because the gap is the point.
@@ -46,7 +46,7 @@ export const slides = [
     <p style="margin-top:46px;font-size:38px">The jump you will actually feel is hard drive to <b>any</b> SSD. Gen4 to Gen5 mostly matters for huge files.</p></div>{{brand}}` },
 
   // 07: ad
-  { out: '07-ad-custom-build/1.jpg', html: `${img('own-cpu', 'object-position:50% 30%')}${shade('linear-gradient(180deg,rgba(14,9,24,.05) 20%,rgba(14,9,24,.86) 50%,#0e0918 68%)')}
+  { out: '07-ad-custom-build/1.jpg', html: `<img src="photos/purple-tower.jpg" style="position:absolute;top:-130px;left:130px;width:820px">${shade('linear-gradient(90deg,#0e0918 12%,transparent 30%,transparent 70%,#0e0918 88%),linear-gradient(180deg,transparent 34%,rgba(14,9,24,.9) 50%,#0e0918 58%)')}
     <div class="bottom"><h1 style="font-size:100px">Tell us your budget and <b>what you play.</b></h1><p style="margin-top:28px">We'll send back a parts list and explain why each part is on it.</p>
     <div style="margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${[['$129', 'parts under $1,500'], ['$179', '$1,500 to $3,000'], ['$199', 'over $3,000']].map(([a, b]) => `<div class="panel" style="padding:24px 26px"><div style="font-size:60px;font-weight:800;color:#e8be6a;letter-spacing:-.03em">${a}</div><div style="font-size:27px;color:#d6cde8">${b}</div></div>`).join('')}</div>
     <p style="font-size:30px;margin-top:22px">Assembly and testing, plus tax. Parts are separate.</p></div>{{brand}}` },
