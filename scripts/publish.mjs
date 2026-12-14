@@ -42,6 +42,15 @@ if (log.some((l) => day(l.at) === day(Date.now()))) { console.log('Already poste
 if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
 if (!IMAGE_BASE || !IG_ID) throw new Error('IMAGE_BASE_URL or IG_USER_ID is missing');
 
+// Scheduled runs start early, because GitHub's timer is often late, then wait for the posting time.
+if (process.env.WAIT_UNTIL) {
+  const secs = (t) => t.split(':').reduce((a, n, i) => a + Number(n) * [3600, 60, 1][i], 0);
+  const now = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Toronto', timeStyle: 'medium' }).format(new Date());
+  const left = secs(process.env.WAIT_UNTIL) - secs(now);
+  if (left > 50 * 60) { console.log(`Toronto time is ${now}, too early. A later run will post.`); process.exit(0); }
+  if (left > 0) { console.log(`Toronto time is ${now}. Waiting until ${process.env.WAIT_UNTIL}.`); await new Promise((r) => setTimeout(r, left * 1000)); }
+}
+
 async function api(method, route, params = {}) {
   const url = new URL(`${API}/${route}`);
   const body = new URLSearchParams(params);

@@ -25,7 +25,7 @@ without publishing. Untick it to publish for real.
 
 ## Every week
 - A post only goes out when its `post.json` says `"approved": true`.
-- Posts go out in folder order, one a day, around 5:17 pm Toronto time (6:17 pm in summer).
-  GitHub can run late.
+- Posts go out in folder order, one a day, at 5:00 pm Toronto time.
+  If GitHub is having problems it can be later.
 - To pause: Actions > Daily Instagram post > Disable workflow.
 - To redraw images after an edit: `node source/render.mjs`
