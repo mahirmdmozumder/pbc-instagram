@@ -1,0 +1,39 @@
+name: Daily Instagram post
+on:
+  schedule:
+    - cron: '17 22 * * *' # 5:17 pm Toronto in winter, 6:17 pm in summer
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show the next post without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish next approved post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/posts
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/publish.mjs
+      - name: Save the log
+        if: always()
+        run: |
+          [ -f posted.json ] || exit 0
+          git add posted.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Log published post"
+          git pull --rebase
+          git push

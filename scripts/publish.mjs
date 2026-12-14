@@ -1,0 +1,73 @@
+// Publishes the next approved post to Instagram. At most one per Toronto day.
+// DRY_RUN=1 shows what would go out without posting.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const API = process.env.IG_API_BASE || 'https://graph.instagram.com/v24.0';
+const TOKEN = process.env.IG_ACCESS_TOKEN;
+const IMAGE_BASE = process.env.IMAGE_BASE_URL; // public address of the posts/ folder
+const DRY = process.env.DRY_RUN === '1';
+const WAIT = Number(process.env.POLL_MS || 5000);
+const LOG = 'posted.json';
+
+const day = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date(d));
+const log = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, 'utf8')) : [];
+const save = (entry) => { log.push(entry); fs.writeFileSync(LOG, JSON.stringify(log, null, 2) + '\n'); };
+
+const queue = fs.readdirSync('posts').sort()
+  .filter((id) => fs.existsSync(path.join('posts', id, 'post.json')))
+  .map((id) => ({ id, ...JSON.parse(fs.readFileSync(path.join('posts', id, 'post.json'), 'utf8')) }))
+  .filter((p) => p.approved === true && !log.some((l) => l.id === p.id));
+
+if (!queue.length) { console.log('::warning::No approved posts left. Nothing published.'); process.exit(0); }
+const post = queue[0];
+const files = fs.readdirSync(path.join('posts', post.id)).filter((f) => f.endsWith('.jpg'))
+  .sort((a, b) => parseInt(a) - parseInt(b));
+if (!files.length || files.length > 10) throw new Error(`${post.id}: needs 1 to 10 images, has ${files.length}`);
+if (post.caption.length > 2200) throw new Error(`${post.id}: caption is over 2,200 characters`);
+console.log(`Next: ${post.id}, ${files.length} image(s), ${queue.length - 1} approved after this`);
+if (DRY) { console.log(post.caption); process.exit(0); }
+if (log.some((l) => day(l.at) === day(Date.now()))) { console.log('Already posted today.'); process.exit(0); }
+if (!TOKEN || !IMAGE_BASE) throw new Error('IG_ACCESS_TOKEN or IMAGE_BASE_URL is missing');
+
+async function api(method, route, params = {}) {
+  const url = new URL(`${API}/${route}`);
+  const body = new URLSearchParams(params);
+  if (method === 'GET') url.search = body;
+  const res = await fetch(url, { method, headers: { Authorization: `Bearer ${TOKEN}` }, body: method === 'POST' ? body : undefined });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.error) throw new Error(`${method} ${route.replace(/^\d+/, '<id>')}: ${json.error?.message || res.status}`);
+  return json;
+}
+async function ready(id) {
+  for (let i = 0; i < 40; i++) {
+    const { status_code: s } = await api('GET', id, { fields: 'status_code' });
+    if (s === 'FINISHED') return;
+    if (s === 'ERROR' || s === 'EXPIRED') throw new Error(`Instagram could not process an image (${s})`);
+    await new Promise((r) => setTimeout(r, WAIT));
+  }
+  throw new Error('Instagram took too long to process the images');
+}
+
+const me = await api('GET', 'me', { fields: 'user_id,username' });
+
+// If an earlier run published but failed to save the log, record it instead of posting twice.
+const recent = await api('GET', `${me.user_id}/media`, { fields: 'id,caption,timestamp', limit: '25' });
+const twin = recent.data?.find((m) => m.caption?.trim() === post.caption.trim());
+if (twin) { save({ id: post.id, mediaId: twin.id, at: twin.timestamp }); console.log('Already on Instagram. Log repaired.'); process.exit(0); }
+
+const image = (f, i) => ({ image_url: `${IMAGE_BASE}/${post.id}/${f}`, ...(post.alt?.[i] ? { alt_text: post.alt[i] } : {}) });
+let container;
+if (files.length === 1) {
+  container = (await api('POST', `${me.user_id}/media`, { ...image(files[0], 0), caption: post.caption })).id;
+} else {
+  const children = [];
+  for (const [i, f] of files.entries()) children.push((await api('POST', `${me.user_id}/media`, { ...image(f, i), is_carousel_item: 'true' })).id);
+  for (const id of children) await ready(id);
+  container = (await api('POST', `${me.user_id}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: post.caption })).id;
+}
+await ready(container);
+const done = await api('POST', `${me.user_id}/media_publish`, { creation_id: container });
+save({ id: post.id, mediaId: done.id, at: new Date().toISOString() });
+console.log(`Published ${post.id}`);
+if (queue.length <= 3) console.log(`::warning::Only ${queue.length - 1} approved posts left.`);

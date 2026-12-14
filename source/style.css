@@ -1,0 +1,18 @@
+@font-face{font-family:Geist;src:url(fonts/geist-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#0e0918;color:#efe9f7;font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0}
+.in{position:absolute;inset:80px 76px 150px}
+.brand{position:absolute;left:76px;bottom:64px;display:flex;align-items:center;gap:18px;font-size:30px;font-weight:600;color:#efe9f7}
+.brand img{height:44px}
+h1{font-size:112px;line-height:1.0;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+p{font-size:42px;line-height:1.36;color:#d6cde8;text-wrap:pretty}
+b,.g{color:#e8be6a;font-weight:inherit}
+.bottom{position:absolute;left:76px;right:76px;bottom:160px}
+.swipe{position:absolute;right:76px;bottom:68px;font-size:30px;font-weight:600;color:#e8be6a}
+.panel{background:#1b1330;border:2px solid #3b2b61;border-radius:18px;padding:38px 42px}
+/* memes: plain white caption like people actually post */
+.meme{background:#fff;color:#111}
+.meme .cap{padding:46px 56px 40px;font-size:62px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:#111}
+.meme .tag{position:absolute;right:32px;bottom:28px;font-size:26px;font-weight:600;color:#fff;text-shadow:0 1px 6px #000}

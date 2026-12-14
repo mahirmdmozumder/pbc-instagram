@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "type": "tip",
+  "caption": "Paid for 6000, running at 4800. It happens a lot.\n\nRAM usually starts at a safe default speed. The faster speed printed on the box is a profile you switch on yourself in BIOS: EXPO on AMD boards, XMP on Intel.\n\nTo check, open Task Manager, go to Performance, then Memory, and look at Speed.\n\nTell us what yours says. No judgement.\n\n#pctips #ddr5 #ram #pcbuild #pcgaming",
+  "alt": [
+    "Close-up of RAM with the headline Your RAM might be running slow",
+    "Steps to check RAM speed in Task Manager and turn on EXPO or XMP"
+  ]
+}

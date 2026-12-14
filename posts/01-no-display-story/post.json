@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "type": "story",
+  "caption": "New RTX 5080, fans spinning, lights on, and a completely black screen.\n\nThis was our own PC, so we got to be the annoyed customer for once. The graphics card was fine. The riser cable was rated for PCIe 4.0, the card and motherboard both wanted 5.0, and left on Auto they never agreed on a speed.\n\nOne BIOS setting later (slot forced to Gen4) it booted, and it has been fine since.\n\nIf you have a vertical GPU mount and no picture, check the riser before you send the card back.\n\nWhat's the longest you've spent chasing a problem that turned out to be one setting?\n\n#pcbuild #rtx5080 #pcgaming #pctroubleshooting #torontotech",
+  "alt": [
+    "Gaming PC with a white graphics card and the headline Brand new RTX 5080, black screen",
+    "Graphics card and PC case on a desk, with the steps used to rule out the card",
+    "Graphics card PCIe 5.0, riser cable PCIe 4.0, motherboard PCIe 5.0",
+    "Finished gaming setup with the headline The fix was one BIOS setting"
+  ]
+}
