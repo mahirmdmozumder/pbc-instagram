@@ -30,3 +30,10 @@ b,.g{color:#e8be6a;font-weight:inherit}
 .li .row{display:grid;grid-template-columns:330px 1fr;gap:36px;padding:34px 0;border-top:2px solid #cfc5e2;font-size:36px;line-height:1.32}
 .li .row strong{font-weight:700;font-size:38px}
 .li .price{font-size:128px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:#7a5610}
+/* PBC POS lockup, matching the business card */
+.wm{display:flex;align-items:center;gap:26px;font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;font-size:92px;line-height:1;letter-spacing:.01em;color:#fff}
+.wm img{height:96px}
+.wm span{background:linear-gradient(180deg,#e8be6a,#c08a28);-webkit-background-clip:text;color:transparent}
+.wm.s{font-size:50px;gap:16px}.wm.s img{height:54px}
+.li:not(.dark) .wm.ink{color:#1b1330}
+.tagl{font-size:27px;letter-spacing:.2em;color:#efe9f7;margin-top:20px}

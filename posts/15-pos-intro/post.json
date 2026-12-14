@@ -5,13 +5,13 @@
   "type": "pos",
   "caption": "Something different from us: we're building a point-of-sale system for independent restaurants and cafés.\n\nIt's called PBC POS. The plan is orders, kitchen, stock and reports in one place, set up and supported by the same people who build the machines it runs on.\n\nIt isn't ready and it isn't for sale. We'll share how it's going here, including the slow parts.\n\nKnow someone who runs a restaurant? Send them this.\n\n#restauranttech #pos #torontorestaurants #smallbusiness #buildinpublic",
   "alt": [
-    "Illustration of a till and receipt printer. We are building a restaurant POS, in development, not for sale yet"
+    "Café counter with a till, the PBC POS logo, and the words We're building a POS for independent restaurants. In development, not for sale yet"
   ],
   "linkedin": {
     "approved": true,
     "caption": "We build and repair computers. So why a restaurant POS?\n\nBecause when a till stops working, the software company blames the printer, the printer company blames the network, and the restaurant is still full.\n\nWe already supply and support the machines, screens and networks. PBC POS is our attempt to put the software under the same roof, for independent restaurants and cafés.\n\nIt's in active development. There's no price and no release date yet, and we'd rather say that than guess.\n\nIf you want to follow along or tell us what you need: pcbuilderscanada.com/pos\n\n#RestaurantTech #SmallBusiness #Toronto",
     "alt": [
-      "Illustration of a till. Why a computer company is building a restaurant POS. In development, not for sale yet"
+      "Restaurant table set for service. Why a computer company is building a restaurant POS. In development, not for sale yet"
     ]
   }
 }
