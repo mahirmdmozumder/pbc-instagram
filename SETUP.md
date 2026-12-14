@@ -7,30 +7,19 @@ Create an empty **public** repo called `pbc-instagram`. It must be public becaus
 downloads each image from a public link. It holds only posts, captions and the script.
 
 ## 2. Meta app
-1. Go to https://developers.facebook.com, log in, then My Apps > Create App.
-2. Choose the Instagram use case (managing messaging and content on Instagram). Name it `PBC Publisher`.
-   "Instagram" cannot be in the name.
-3. Open the API setup with Instagram login page.
-4. Make sure the permissions include `instagram_business_basic` and `instagram_business_content_publish`.
-5. Under "Generate access tokens", add the PC Builders Canada account and log in. If Meta asks for a
-   tester role first, add the account under App roles, then accept in Instagram: Settings > Website
-   permissions > Apps and websites > Tester invites.
-6. Click Generate token and copy it.
-
-Meta renames these menus often. If a screen looks different, send Claude a screenshot with the token hidden.
+1. Go to https://developers.facebook.com, then My Apps > Create App. Choose the Instagram use case.
+   The app must belong to a business portfolio.
+2. Open API setup with Unified login and select the "Instagram API (Unified Login)" configuration.
+   It needs `instagram_basic` and `instagram_content_publish`, with expiration set to Never.
+3. Give the Instagram account the Instagram Tester role, then accept the invite in Instagram.
+4. Under "Generate access tokens", click Generate token. It is shown only once.
 
 ## 3. Save the Instagram token
-Repo > Settings > Secrets and variables > Actions > New repository secret.
-Name: `IG_ACCESS_TOKEN`. Value: the token.
+Repo > Settings > Secrets and variables > Actions. Name: `IG_ACCESS_TOKEN`. Value: the token.
 
-## 4. Let the token renew itself
-1. GitHub > Settings > Developer settings > Fine-grained tokens > Generate new token.
-2. Only the `pbc-instagram` repo. Repository permissions: Secrets, read and write. Nothing else.
-3. Save it in the same place as step 3, named `SECRETS_PAT`.
+If posting stops with a token error, generate a new one and replace this secret.
 
-This token expires too (you pick the date). Put a reminder in your calendar.
-
-## 5. Test
+## 4. Test
 Actions > Daily Instagram post > Run workflow, with "dry run" ticked. It prints the next post
 without publishing. Untick it to publish for real.
 

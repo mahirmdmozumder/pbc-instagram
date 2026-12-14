@@ -3,8 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API = process.env.IG_API_BASE || 'https://graph.instagram.com/v24.0';
-const TOKEN = process.env.IG_ACCESS_TOKEN;
+// Apps on Meta's "Unified login" use graph.facebook.com. graph.instagram.com rejects their tokens.
+const API = process.env.IG_API_BASE || 'https://graph.facebook.com/v27.0';
+const TOKEN = process.env.IG_ACCESS_TOKEN?.trim();
+const IG_ID = process.env.IG_USER_ID;
 const IMAGE_BASE = process.env.IMAGE_BASE_URL; // public address of the posts/ folder
 const DRY = process.env.DRY_RUN === '1';
 const WAIT = Number(process.env.POLL_MS || 5000);
@@ -32,13 +34,13 @@ console.log(`Next: ${post.id}, ${files.length} image(s), ${queue.length - 1} app
 if (DRY) {
   console.log(post.caption);
   if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
-  const who = await api('GET', 'me', { fields: 'user_id,username' });
+  const who = await api('GET', IG_ID, { fields: 'id,username' });
   console.log(`::notice::Token works for @${who.username}`);
   process.exit(0);
 }
 if (log.some((l) => day(l.at) === day(Date.now()))) { console.log('Already posted today.'); process.exit(0); }
 if (!TOKEN) throw new Error('IG_ACCESS_TOKEN is not saved yet');
-if (!IMAGE_BASE) throw new Error('IMAGE_BASE_URL is missing');
+if (!IMAGE_BASE || !IG_ID) throw new Error('IMAGE_BASE_URL or IG_USER_ID is missing');
 
 async function api(method, route, params = {}) {
   const url = new URL(`${API}/${route}`);
@@ -59,25 +61,25 @@ async function ready(id) {
   throw new Error('Instagram took too long to process the images');
 }
 
-const me = await api('GET', 'me', { fields: 'user_id,username' });
+const me = await api('GET', IG_ID, { fields: 'id,username' });
 
 // If an earlier run published but failed to save the log, record it instead of posting twice.
-const recent = await api('GET', `${me.user_id}/media`, { fields: 'id,caption,timestamp', limit: '25' });
+const recent = await api('GET', `${IG_ID}/media`, { fields: 'id,caption,timestamp', limit: '25' });
 const twin = recent.data?.find((m) => m.caption?.trim() === post.caption.trim());
 if (twin) { save({ id: post.id, mediaId: twin.id, at: twin.timestamp }); console.log('Already on Instagram. Log repaired.'); process.exit(0); }
 
 const image = (f, i) => ({ image_url: `${IMAGE_BASE}/${post.id}/${f}`, ...(post.alt?.[i] ? { alt_text: post.alt[i] } : {}) });
 let container;
 if (files.length === 1) {
-  container = (await api('POST', `${me.user_id}/media`, { ...image(files[0], 0), caption: post.caption })).id;
+  container = (await api('POST', `${IG_ID}/media`, { ...image(files[0], 0), caption: post.caption })).id;
 } else {
   const children = [];
-  for (const [i, f] of files.entries()) children.push((await api('POST', `${me.user_id}/media`, { ...image(f, i), is_carousel_item: 'true' })).id);
+  for (const [i, f] of files.entries()) children.push((await api('POST', `${IG_ID}/media`, { ...image(f, i), is_carousel_item: 'true' })).id);
   for (const id of children) await ready(id);
-  container = (await api('POST', `${me.user_id}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: post.caption })).id;
+  container = (await api('POST', `${IG_ID}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption: post.caption })).id;
 }
 await ready(container);
-const done = await api('POST', `${me.user_id}/media_publish`, { creation_id: container });
+const done = await api('POST', `${IG_ID}/media_publish`, { creation_id: container });
 save({ id: post.id, mediaId: done.id, at: new Date().toISOString() });
 const { permalink } = await api('GET', done.id, { fields: 'permalink' }).catch(() => ({}));
 console.log(`::notice::Published ${post.id} to @${me.username} ${permalink || ''}`);
