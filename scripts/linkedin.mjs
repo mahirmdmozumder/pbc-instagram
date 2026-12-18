@@ -26,7 +26,7 @@ if (process.env.WAIT_UNTIL && toronto(Date.now(), { timeStyle: 'short' }) < proc
 const load = (id) => ({ id, ...JSON.parse(fs.readFileSync(path.join('posts', id, 'post.json'), 'utf8')) });
 const insta = read('posted.json').find((l) => inSlot(l) && toronto(l.at) === today && !sent(l.id));
 const post = insta ? load(insta.id) : fs.readdirSync('posts').sort().map(load)
-  .filter((p) => p.approved === true && inSlot(p) && !sent(p.id) && (!p.only_on || p.only_on === today) && (!p.not_before || p.not_before <= today))
+  .filter((p) => p.approved === true && inSlot(p) && !sent(p.id) && (!p.only_on || [].concat(p.only_on).includes(today)) && (!p.not_before || p.not_before <= today))
   .sort((a, b) => Boolean(b.only_on) - Boolean(a.only_on))[0];
 if (!post) { console.log('LinkedIn: nothing left to post.'); process.exit(0); }
 if (!KEY) throw new Error('BUFFER_API_KEY is not saved yet');

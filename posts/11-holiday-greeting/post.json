@@ -1,6 +1,6 @@
 {
   "approved": true,
-  "only_on": "2026-12-24",
+  "only_on": ["2026-12-24", "2026-12-25"],
   "type": "greeting",
   "caption": "Happy holidays from PC Builders Canada.\n\nThank you to everyone who followed along, asked a question or trusted us with their PC this year. Hope your break is warm, quiet and free of surprise Windows updates.\n\n#happyholidays #toronto #pcbuilderscanada",
   "linkedin_caption": "Happy holidays from PC Builders Canada.\n\nThank you to everyone who followed along, asked a question or trusted us with their PC this year. Hope your break is warm, quiet and free of surprise Windows updates.\n\n#HappyHolidays #Toronto",

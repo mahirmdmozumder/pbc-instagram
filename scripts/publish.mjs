@@ -28,8 +28,8 @@ const queue = fs.readdirSync('posts').sort()
   .filter((p) => p.approved === true && inSlot(p) && !log.some((l) => l.id === p.id))
   // "not_before": "YYYY-MM-DD" holds a post until that day. If the day is missed it goes out the next one.
   .filter((p) => !p.not_before || p.not_before <= day(Date.now()))
-  // "only_on": "YYYY-MM-DD" pins a post to one day. It goes first that day and is skipped on any other.
-  .filter((p) => !p.only_on || p.only_on === day(Date.now()))
+  // "only_on": "YYYY-MM-DD", or a list of days, pins a post to those days. It goes first and is skipped on any other day.
+  .filter((p) => !p.only_on || [].concat(p.only_on).includes(day(Date.now())))
   .sort((a, b) => Boolean(b.only_on) - Boolean(a.only_on));
 
 if (!queue.length) { console.log(SLOT === 'main' ? '::warning::No approved posts left. Nothing published.' : `Nothing due in the ${SLOT} slot today.`); process.exit(0); }
